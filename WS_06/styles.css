@@ -120,3 +120,27 @@ table {
         top: 0;
         color: rgb(110, 74, 255);
       }
+
+.responsive-nav .menu-toggle {
+  display: none;
+}
+
+.responsive-nav .nav-list {
+  display: flex;
+  list-style: none;
+}
+
+@media (max-width: 600px) {
+  .responsive-nav .menu-toggle {
+    display: block;
+  }
+
+  .responsive-nav .nav-list {
+    display: none;
+    flex-direction: column;
+  }
+
+  .responsive-nav .nav-list.is-open {
+    display: flex;
+  }
+}
