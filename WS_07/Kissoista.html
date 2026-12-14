@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+    <html lang="fi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Moi</title>
+        <link rel="stylesheet" href="tyyli.css">
+    </head>
+    <body>
+        <h1>Kissoista</h1>
+            <nav aria-label="Päävalikko" class="main-nav">
+            <details class="mobile-menu">
+                <summary>Valikko</summary>
+                <ul class="nav-list">
+                    <li><a href="Index.html">Etusivu</a></li>
+                    <li><a href="Kissoista.html" aria-current="page">Kissoista</a></li>
+                    <li><a href="Galleria.html">Galleria</a></li>
+                    <li><a href="Yhteydenotto.html">Yhteydenotto</a></li>
+                </ul>
+            </details>
+        </nav>
+        <script>
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const desktopView = window.matchMedia('(min-width: 601px)');
+
+            function updateMobileMenu() {
+                mobileMenu.open = desktopView.matches;
+            }
+
+            desktopView.addEventListener('change', updateMobileMenu);
+            updateMobileMenu();
+        </script>
+
+    <p> Kissoista </p>
+    <img src="20241109_220212.jpg" alt="Kissa kuva 8" width="800" height="400" class="filter-image responsive-image">
+        <ol>
+            <li>Tykkää leikkiä</li>
+            <li>Nukkua</li>
+            <li>syödä</li>
+            <li>ja mennä hassuihin paikkoihin</li>
+        </ol>
+    </body>
+</html>
+    

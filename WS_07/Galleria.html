@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galleria</title>
+    <link rel="stylesheet" href="tyyli.css">
+    <style>
+        .carousel {
+            position: relative;
+            width: min(900px, 95%);
+            height: 520px;
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+
+        .carousel__image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 320px;
+            height: 420px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: 0.35s ease;
+        }
+
+        .carousel__image.is-current {
+            z-index: 3;
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            filter: none;
+        }
+
+        .carousel__image.is-prev {
+            z-index: 2;
+            transform: translate(-110%, -50%) scale(0.82);
+            opacity: 0.8;
+            filter: brightness(0.75);
+        }
+
+        .carousel__image.is-next {
+            z-index: 2;
+            transform: translate(10%, -50%) scale(0.82);
+            opacity: 0.8;
+            filter: brightness(0.75);
+        }
+
+        .carousel__image:not(.is-current):not(.is-prev):not(.is-next) {
+            z-index: 1;
+            transform: translate(-50%, -50%) scale(0.7);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @media (max-width: 700px) {
+            .carousel { height: 420px; }
+            .carousel__image { width: 220px; height: 320px; }
+            .carousel__image.is-prev { transform: translate(-115%, -50%) scale(0.75); }
+            .carousel__image.is-next { transform: translate(15%, -50%) scale(0.75); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Galleria</h1>
+
+    <nav aria-label="Päävalikko" class="main-nav">
+        <details class="mobile-menu">
+            <summary>Valikko</summary>
+            <ul class="nav-list">
+                <li><a href="Index.html">Etusivu</a></li>
+                <li><a href="Kissoista.html">Kissoista</a></li>
+                <li><a href="Galleria.html" aria-current="page">Galleria</a></li>
+                <li><a href="Yhteydenotto.html">Yhteydenotto</a></li>
+            </ul>
+        </details>
+    </nav>
+
+    <script>
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const desktopView = window.matchMedia('(min-width: 601px)');
+
+        function updateMobileMenu() {
+            mobileMenu.open = desktopView.matches;
+        }
+
+        desktopView.addEventListener('change', updateMobileMenu);
+        updateMobileMenu();
+    </script>
+
+    <p>Kissa kuvia</p>
+
+    <div class="carousel" role="group" aria-label="Kissagalleria">
+        <img src="20241109_220142.jpg" alt="Kissa kuva 1" class="carousel__image" tabindex="0" role="button">
+        <img src="20241109_220149.jpg" alt="Kissa kuva 2" class="carousel__image" tabindex="0" role="button">
+        <img src="20241109_220142.jpg" alt="Kissa kuva 3" class="carousel__image" tabindex="0" role="button">
+        <img src="20241128_171625.jpg" alt="Kissa kuva 4" class="carousel__image" tabindex="0" role="button">
+        <img src="IMG-20260213-WA0004.jpg" alt="Kissa kuva 5" class="carousel__image" tabindex="0" role="button">
+        <img src="20241226_193537.jpg" alt="Kissa kuva 6" class="carousel__image" tabindex="0" role="button">
+        <img src="20241226_193600.jpg" alt="Kissa kuva 7" class="carousel__image" tabindex="0" role="button">
+        <img src="20241226_193514.jpg" alt="Kissa kuva 8" class="carousel__image" tabindex="0" role="button">
+    </div>
+
+    <script>
+        const images = Array.from(document.querySelectorAll('.carousel__image'));
+        let currentIndex = 0;
+
+        function showImage(index) {
+            currentIndex = (index + images.length) % images.length;
+
+            images.forEach((image, imageIndex) => {
+                image.classList.remove('is-current', 'is-prev', 'is-next');
+
+                if (imageIndex === currentIndex) {
+                    image.classList.add('is-current');
+                } else if (imageIndex === (currentIndex - 1 + images.length) % images.length) {
+                    image.classList.add('is-prev');
+                } else if (imageIndex === (currentIndex + 1) % images.length) {
+                    image.classList.add('is-next');
+                }
+            });
+        }
+
+        images.forEach((image, index) => {
+            image.addEventListener('click', () => showImage(index));
+            image.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    showImage(index);
+                }
+            });
+        });
+
+        showImage(0);
+    </script>
+</body>
+</html>
